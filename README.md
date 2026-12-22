@@ -1,315 +1,174 @@
-#  Crime Management System
+# 🛡️ Crime Management System
 
-##  Overview
+A full-stack, role-based **Crime Management & Civic Safety Platform** built with **React**, **Node.js / Express**, **PostgreSQL (Supabase)**, and **Python FastAPI**.
 
-The **Crime Management System** is a production-ready web application designed for law enforcement agencies, police stations, and the public. It enables citizens to file FIRs (First Information Reports) online, allows police officers to manage cases and criminals, and gives administrators full oversight of stations, users, and analytics — all through a secure, role-based platform.
+It connects **Citizens**, **Police Officers**, and **Administrators** in one unified workflow — from online FIR filing, live GPS & SOS emergency dispatch, suspect network tracking, court hearings, NOC clearance verification, RC/DL/IMEI lookups, and DigiLocker document vault access to real-time crime hotspot mapping and analytics.
 
->  **Live:** [https://crime-management-system-new.vercel.app/](https://crime-management-system-new.vercel.app/)
-
----
-
-##  Features
-
-###  For Citizens (Users)
--  **File FIRs online** with auto-generated FIR numbers (e.g. `FIR-2025-MH-MUM-00001`)
--  **AI-powered crime classification** — describe the incident, the system detects the crime type automatically
--  **Geo-tagged reports** with latitude/longitude support
--  **Real-time notifications** — get notified when your FIR is approved or rejected
--  **AI Chatbot** — 24/7 assistant for FIR guidance, safety tips, and legal FAQs
--  **Personal dashboard** — track all your filed FIRs and their statuses
-
-###  For Police Officers
--  **Manage assigned FIRs** — view, approve, or reject cases
--  **Criminal database** — add, search, and update criminal records
--  **Station-based access** — officers only see data from their assigned station
--  **Case tracking** — full case history with workflow stages
-
-###  For Administrators
--  **User management** — create, update, delete users with role assignment
--  **Bulk user import** — import up to 10,000 users via CSV
--  **Station management** — add and manage police stations
--  **Analytics dashboard** — crime heatmaps, monthly trends, FIR status charts
--  **Activity logs** — full audit trail of all system actions
+> **Live Demo:** [https://crime-management-system-new.vercel.app](https://crime-management-system-new.vercel.app)  
+> **Backend API:** [https://rime-management-api.onrender.com/api](https://rime-management-api.onrender.com/api)  
+> **AI Classification Service:** [https://crime-management-ai.onrender.com](https://crime-management-ai.onrender.com)
 
 ---
 
-##  Tech Stack
+## ✨ Highlights & Key Features
+
+### 👤 For Citizens (Users)
+- **Online FIR Filing & Tracking** — file geo-tagged FIRs with auto-generated numbers (`FIR-YYYY-MH-MUM-XXXXX`) and track status updates.
+- **Automated Stage Update Mail** — receive an automatic **in-app System Mail** and bell notification every time your case advances through workflow stages.
+- **Emergency SOS Dispatch** — one-tap SOS alert capturing live GPS or 6-digit pincode, alerting the nearest police station and calculating the closest 3 on-duty officers via the **Haversine formula**.
+- **Police Clearance / NOC Certificate** — apply online; the system auto-verifies against **Criminal** and **FIR** databases, issues a certificate number (`NOC-YYYY-MH-XXXXX`), alerts admins if flagged, and generates a downloadable **A4 PDF Certificate / Verification Report**.
+- **DigiLocker Document Vault** — fetch, preview, and download official-format sample PDFs of **Aadhaar**, **PAN**, **Driving Licence**, **Vehicle RC**, and **Voter ID** *(supports real API Setu OAuth 2.0 PKCE + built-in mock simulation mode)*.
+- **AI Crime Assistant** — floating navy/cobalt assistant on the landing page for FIR guidance, safety help, and FAQs.
+- **Live Location Sharing** — top-right **Location** modal supporting complete address, 6-digit pincode geocoding, and continuous live GPS check-ins.
+
+### 👮 For Police Officers
+- **Unified FIR Management** — filter, review, approve, reject, and inspect FIRs in an in-page modal with single-entry **PDF download**.
+- **6-Stage Case Workflow** — advance or set stages (`FIR Filed` → `Under Review` → `Investigation` → `Charge Sheet Filed` → `Court Proceedings` → `Closed`) with live sync and automated complainant mail alerts.
+- **Court Hearing & Summons Tracker** — link FIRs to court dates, send scoped reminders (System Mail + Bell Notification + SMS log) **only** to the attached officer and admins, and download **Summons PDFs**.
+- **RC / DL / IMEI Lookup** — tabbed verification hub with format validation, 24-hour PostgreSQL caching, mock/demo fallback notices, **Parivahan** & **CEIR** links, Luhn checksum validation, and internal stolen-device FIR cross-check.
+- **Track Phone & Repeat-Offender Watchlist** — exact 10-digit lookup restricted to citizen/criminal records (admin/police numbers protected), linked FIRs, live GPS check-ins, and automatic **High Risk / Repeat Offender** badges (3+ records).
+- **Suspect Crime Graph & Timeline** — interactive SVG network timeline visualizing accused connections across years.
+
+### 🛡️ For Administrators
+- **Unified `Records & FIRs` Hub** — single tabbed workspace combining **Criminals**, **Police**, **Stations**, and **FIRs** with bulk **CSV export** and single-entry **PDF downloads**.
+- **Admin-Only SOS Dispatch** — flashing real-time SOS banner where **only Admins** can dispatch the closest 3 officers and resolve active alerts.
+- **NOC Verification Desk** — inspect automated background checks, see applicants' **DigiLocker Aadhaar verification** status, and approve/reject flagged NOC requests with remarks.
+- **Crime Hotspot Map** — interactive Leaflet map with **Cluster**, **Heatmap**, and **Both** views plus crime type filtering.
+- **Analytics Modal** — KPI overview with monthly Crime & FIR line trends and status doughnut breakdown.
+- **Internal System Mail** — Gmail-style inbox/sent modal with searchable recipient dropdown, real message popup viewer, and one-click **Reply**.
+
+---
+
+## 📸 Screenshots
+
+> _Replace the placeholders below with your screenshots._
+
+| Landing Page & AI Assistant | Admin Dashboard & SOS Dispatch |
+| :---: | :---: |
+| ![Landing Page](docs/screenshots/landing-page.png) | ![Admin Dashboard](docs/screenshots/admin-dashboard.png) |
+
+| Records & FIRs Hub | Crime Hotspot Map |
+| :---: | :---: |
+| ![Records & FIRs](docs/screenshots/records-hub.png) | ![Crime Hotspot Map](docs/screenshots/hotspot-map.png) |
+
+| Court Hearing & Summons Tracker | RC / DL / IMEI Lookup |
+| :---: | :---: |
+| ![Court Hearings](docs/screenshots/court-hearings.png) | ![RC DL IMEI Lookup](docs/screenshots/rc-dl-imei.png) |
+
+| Track Phone & Suspect Graph | NOC Certificate & Verification |
+| :---: | :---: |
+| ![Track Phone](docs/screenshots/track-phone.png) | ![NOC Certificate](docs/screenshots/noc-certificate.png) |
+
+| DigiLocker Document Vault | User Profile |
+| :---: | :---: |
+| ![DigiLocker Vault](docs/screenshots/digilocker-vault.png) | ![User Profile](docs/screenshots/user-profile.png) |
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
-|---|---|
-| **Runtime** | Node.js 18+ |
-| **Framework** | Express.js 4.18 |
-| **Database** | PostgreSQL via Supabase |
-| **Authentication** | JWT (JSON Web Tokens) + bcrypt |
+| :--- | :--- |
+| **Frontend** | React 18, React Router v6, React Bootstrap, Axios, Chart.js, Leaflet (`leaflet.heat`, `markercluster`) |
+| **Backend** | Node.js 18+, Express.js 4, JWT + bcrypt, pure-JS A4 PDF generator (`pdfExport.js`) |
+| **Database** | PostgreSQL (Supabase) with custom `pg` pool wrapper |
 | **AI Service** | Python FastAPI (crime classification) |
-| **Deployment** | Vercel (frontend) + Render/Railway (backend) |
-| **ORM / DB Layer** | Custom `pg` pool wrapper with SQLite-compatible API |
+| **Hosting** | Vercel (Frontend) · Render (Backend API & AI Service) |
 
 ---
 
-##  System Architecture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                     Frontend (React)                     │
-│              https://crime-management-system-new         │
-│                        .vercel.app                       │
-└──────────────────────────┬──────────────────────────────┘
-                           │ HTTPS / REST API
-┌──────────────────────────▼──────────────────────────────┐
-│                  Express.js Backend                      │
-│                                                          │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
-│  │   Auth   │ │   FIRs   │ │ Criminal │ │  Dashboard│  │
-│  │  Routes  │ │  Routes  │ │  Routes  │ │  Routes   │  │
-│  └──────────┘ └──────────┘ └──────────┘ └───────────┘  │
-│                                                          │
-│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────┐  │
-│  │  Police  │ │ Stations │ │Chatbot   │ │  Notifs   │  │
-│  │  Routes  │ │  Routes  │ │  Routes  │ │  Routes   │  │
-│  └──────────┘ └──────────┘ └──────────┘ └───────────┘  │
-│                                                          │
-│  JWT Auth Middleware │ ResponseHandler │ ActivityLogger  │
-└──────────────────────┬──────────────────────────────────┘
-                       │
-        ┌──────────────┼──────────────┐
-        │                             │
-┌───────▼───────┐           ┌────────▼────────┐
-│   Supabase    │           │  Python AI       │
-│  PostgreSQL   │           │  Service (FastAPI)│
-│  (Database)   │           │  /classify-fir   │
-└───────────────┘           └──────────────────┘
-```
-
----
-
-##  Roles & Permissions
+## 🔐 Roles & Permissions
 
 | Feature | User | Police | Admin |
-|---|:---:|:---:|:---:|
-| File FIR | ✅ | ✅ | ✅ |
-| View own FIRs | ✅ | ✅ | ✅ |
-| Approve / Reject FIRs | ❌ | ✅ | ✅ |
-| Manage Criminal Records | ❌ | ✅ | ✅ |
-| View all FIRs | ❌ | ✅ (station) | ✅ (all) |
-| Manage Police Officers | ❌ | ❌ | ✅ |
-| Manage Stations | ❌ | ❌ | ✅ |
-| Manage Users | ❌ | ❌ | ✅ |
-| Dashboard Analytics | ❌ | ✅ | ✅ |
-| Activity Logs | ❌ | ❌ | ✅ |
+| :--- | :---: | :---: | :---: |
+| File FIR & View Own FIRs | ✅ | ✅ | ✅ |
+| DigiLocker Document Vault | ✅ | ❌ | View Verified Status |
+| Apply for NOC Certificate | ✅ | ❌ | Review / Approve / Reject |
+| Trigger Emergency SOS | ✅ | ❌ | ❌ |
+| Dispatch Officers to SOS | ❌ | ❌ (View Only) | ✅ |
+| Court Hearing & Summons Tracker | ❌ | ✅ | ✅ |
+| RC / DL / IMEI Lookup | ❌ | ✅ | ✅ |
+| Track Phone | ❌ | Users & Criminals Only | Everyone |
+| Manage Criminals / Police / Stations / FIRs | ❌ | Assigned FIRs & Criminals | ✅ Full Hub |
+| Crime Hotspot Map & Analytics | ❌ | ❌ | ✅ |
+| Internal System Mail & Live Location | ✅ | ✅ | ✅ |
 
 ---
 
-##  Quick Start
+## 🔌 Key API Endpoints
 
-### Prerequisites
+| Group | Endpoint | Description |
+| :--- | :--- | :--- |
+| **Auth** | `POST /api/auth/login` · `PUT /api/auth/update-profile` | JWT auth & live DB profile updates |
+| **FIRs** | `GET /api/firs/all` · `POST /api/firs` · `PUT /api/firs/:id/approve` | FIR lifecycle & watchlist alerts |
+| **Workflow** | `PUT /api/advanced/workflow/fir/:id/advance` · `.../set` | Stage changes + automated System Mail |
+| **SOS** | `POST /api/advanced/sos` · `GET /api/advanced/sos` · `PUT .../dispatch` | Haversine nearest-station SOS (Admin dispatch) |
+| **Court Hearings** | `GET/POST/PUT /api/advanced/hearings` · `POST .../:id/remind` | Synced hearings & scoped reminders |
+| **NOC** | `POST /api/advanced/noc/apply` · `GET .../my` · `GET .../all` · `PUT .../:id/review` | Auto DB verification & PDF reports |
+| **RC / DL / IMEI** | `GET /api/vehicle/:plate` · `.../dl/:dl` · `.../imei/:imei` | 24h DB cache, Luhn check & FIR cross-check |
+| **DigiLocker** | `GET /api/digilocker/status` · `POST .../authorize` · `POST .../mock-verify` | API Setu OAuth 2.0 PKCE + mock vault |
+| **Intelligence** | `GET /api/advanced/phone-intelligence` · `.../suspect-history` · `.../watchlist` | Cross-case intelligence |
+| **Mail** | `GET /api/advanced/mail/inbox` · `.../sent` · `POST .../send` | Internal system mail |
 
-- Node.js `v18+`
-- npm `v9+`
-- A [Supabase](https://supabase.com) account (free tier works)
+---
 
-### 1. Clone the Repository
+## ⚙️ Environment Variables
 
-```bash
-git clone https://github.com/your-username/crime-management-system.git
-cd crime-management-system/backend
+### Backend (`backend/.env` or Render Environment)
+
+```env
+PORT=5000
+NODE_ENV=production
+DATABASE_URL=your_supabase_postgres_connection_string
+JWT_SECRET=your_jwt_secret
+FRONTEND_URL=https://crime-management-system-new.vercel.app
+
+# Optional — Live RapidAPI RTO / e-Challan / DL / IMEI Lookups
+RAPIDAPI_KEY=your_rapidapi_key
+RAPIDAPI_RC_HOST=YOUR_RC_API_HOST.p.rapidapi.com
+RAPIDAPI_RC_URL=https://YOUR_RC_API_HOST.p.rapidapi.com/api/v1/rc/vehicle-details
+RAPIDAPI_CHALLAN_HOST=YOUR_CHALLAN_API_HOST.p.rapidapi.com
+RAPIDAPI_CHALLAN_URL=https://YOUR_CHALLAN_API_HOST.p.rapidapi.com/api/v1/challan/details
+RAPIDAPI_DL_HOST=YOUR_DL_API_HOST.p.rapidapi.com
+RAPIDAPI_DL_URL=https://YOUR_DL_API_HOST.p.rapidapi.com/api/v1/dl/details
+RAPIDAPI_IMEI_HOST=YOUR_IMEI_API_HOST.p.rapidapi.com
+RAPIDAPI_IMEI_URL=https://YOUR_IMEI_API_HOST.p.rapidapi.com/api/v1/imei/check
+
+# Optional — Live API Setu / DigiLocker OAuth 2.0 (falls back to mock vault if unset)
+DIGILOCKER_CLIENT_ID=your_client_id
+DIGILOCKER_CLIENT_SECRET=your_client_secret
+DIGILOCKER_REDIRECT_URI=https://rime-management-api.onrender.com/api/digilocker/callback
 ```
 
-### 2. Install Dependencies
+### Frontend (`frontend/.env`)
+
+```env
+REACT_APP_API_URL=https://rime-management-api.onrender.com/api
+```
+
+---
+
+## 🚀 Quick Start (Local Development)
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/pritamrangari27/crimeManagementSystemNew.git
+cd crimeManagementSystemNew
+
+# 2. Start Backend
+cd backend
 npm install
-```
-
-### 3. Configure Environment Variables
-
-```bash
-cp .env.example .env
-# Edit .env with your values (see Environment Variables section)
-```
-
-### 4. Start the Server
-
-```bash
-# Development (with hot reload)
 npm run dev
 
-# Production
+# 3. Start Frontend (in a new terminal)
+cd ../frontend
+npm install
 npm start
 ```
 
-The server will start at `http://localhost:5000`.
-
-On first run, the database tables are **automatically created and seeded** via `dbInitializer.js`.
-
 ---
 
-##  Environment Variables
+## 👨‍💻 Author
 
-Create a `.env` file in the root directory:
-
-```env
-# ─── Server ───────────────────────────────────────────
-PORT=5000
-NODE_ENV=development       # or production
-
-# ─── Database ─────────────────────────────────────────
-# Get from: Supabase Dashboard → Connect → URI
-SUPABASE_DB_URL=postgresql://postgres:[password]@db.[project-ref].supabase.co:5432/postgres
-
-# ─── Authentication ────────────────────────────────────
-JWT_SECRET=your_super_secret_jwt_key_here_change_in_production
-
-# ─── Frontend (production only) ────────────────────────
-FRONTEND_URL=https://your-frontend.vercel.app
-
-# ─── AI Service (optional) ─────────────────────────────
-AI_SERVICE_URL=http://localhost:8000
-```
-
----
-
-##  API Endpoints
-
-###  Authentication — `/api/auth`
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `POST` | `/login` | ❌ | Login with username, password, role |
-| `POST` | `/register` | ❌ | Register a new user |
-| `POST` | `/logout` | ✅ | Logout (clears JWT client-side) |
-| `GET` | `/current-user` | ✅ | Get logged-in user details |
-| `PUT` | `/update-profile` | ✅ | Update profile info |
-| `POST` | `/change-password` | ✅ | Change password (bcrypt verified) |
-
-###  FIRs — `/api/firs`
-
-| Method | Endpoint | Role | Description |
-|---|---|---|---|
-| `POST` | `/` | User+ | File a new FIR |
-| `GET` | `/all` | Admin | Get all FIRs |
-| `GET` | `/user/:user_id` | User+ | Get FIRs for a user |
-| `GET` | `/station/:station_id` | Police+ | Get FIRs for a station |
-| `GET` | `/my-assigned` | Police | Get FIRs assigned to me |
-| `GET` | `/status/:status` | Police+ | Filter FIRs by status |
-| `GET` | `/:id` | User+ | Get FIR by ID |
-| `PUT` | `/:id` | Police+ | Update FIR status |
-| `PUT` | `/:id/approve` | Police+ | Approve a FIR |
-| `PUT` | `/:id/reject` | Police+ | Reject a FIR |
-| `DELETE` | `/:id` | Police+ | Delete a FIR |
-| `POST` | `/classify` | ❌ | AI crime type classification |
-
-###  Criminals — `/api/criminals`
-
-| Method | Endpoint | Role | Description |
-|---|---|---|---|
-| `POST` | `/add` | Police+ | Add a criminal record |
-| `GET` | `/all` | Police+ | Get all criminals |
-| `GET` | `/search/query?query=` | Police+ | Search criminals |
-| `GET` | `/:id` | Police+ | Get criminal by ID |
-| `PUT` | `/:id` | Police+ | Update criminal record |
-| `DELETE` | `/:id` | Police+ | Delete criminal record |
-
-###  Police — `/api/police`
-
-| Method | Endpoint | Role | Description |
-|---|---|---|---|
-| `POST` | `/add` | Admin | Add a police officer |
-| `GET` | `/all` | Police+ | List all officers |
-| `GET` | `/station/:stationId` | Police+ | Officers by station |
-| `GET` | `/:id` | Police+ | Get officer by ID |
-| `PUT` | `/:id` | Admin | Update officer |
-| `DELETE` | `/:id` | Admin | Delete officer |
-
-###  Stations — `/api/stations`
-
-| Method | Endpoint | Role | Description |
-|---|---|---|---|
-| `POST` | `/add` | Admin | Add a station |
-| `GET` | `/all` | User+ | List all stations |
-| `GET` | `/:id` | User+ | Get station by ID |
-| `GET` | `/:id/details` | User+ | Station + officer count |
-| `PUT` | `/:id` | Admin | Update station |
-| `DELETE` | `/:id` | Admin | Delete station |
-
-###  Dashboard — `/api/dashboard`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/stats` | System-wide counts |
-| `GET` | `/crimes-by-type` | Crime type breakdown |
-| `GET` | `/fir-status` | FIR status distribution |
-| `GET` | `/crimes-by-location` | Top crime cities/states |
-| `GET` | `/crimes-by-month` | Monthly crime trend (12 months) |
-| `GET` | `/firs-by-month` | Monthly FIR trend (12 months) |
-| `GET` | `/crime-locations` | Geo-tagged crime hotspots |
-| `GET` | `/activity` | Recent system activity |
-
-### 💬 Chatbot — `/api/chatbot`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/message` | Send a message, get a response |
-| `GET` | `/quick-replies` | Get quick reply suggestions |
-
-### 🔔 Notifications — `/api/notifications`
-
-| Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `GET` | `/` | ✅ | Get my notifications |
-| `GET` | `/unread-count` | ✅ | Count unread notifications |
-| `PUT` | `/:id/read` | ✅ | Mark one as read |
-| `PUT` | `/read-all` | ✅ | Mark all as read |
-
----
-
-##  Database Schema
-
-### Core Tables
-
-```
-users             — id, username, email, password, role, station_id, badge_number ...
-firs              — id, fir_number, user_id, station_id, crime_type, accused, status ...
-criminals         — id, Criminal_name, crime_type, station_id, Prison_name, Court_name ...
-police            — id, police_id, name, station_id, crime_type, position ...
-police_station    — id, station_name, station_code, city, state, in_charge ...
-notifications     — id, user_id, title, message, type, is_read ...
-activity_log      — id, user_id, activity_type, action, description, entity_type ...
-```
-
-> Tables are auto-created on first server startup via `dbInitializer.js`.
-
----
-
-##  Contributing
-
-Contributions are welcome! Here's how to get started:
-
-1. **Fork** the repository
-2. **Create** a feature branch
-   ```bash
-   git checkout -b feature/your-feature-name
-   # or for fixes:
-   git checkout -b fix/your-fix-description
-   ```
-3. **Commit** your changes with a clear message
-   ```bash
-   git commit -m "feat: add export to PDF for FIR reports"
-   ```
-4. **Push** to your fork
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-5. **Open a Pull Request** — describe what you changed and why
-
-### Commit Message Convention
-
-| Prefix | Use for |
-|---|---|
-| `feat:` | New feature |
-| `fix:` | Bug fix |
-| `refactor:` | Code restructuring (no logic change) |
-| `docs:` | Documentation update |
-| `chore:` | Config, dependencies, tooling |
-
----
+**Pritam Rangari** — [https://pritamrangari.me](https://pritamrangari.me)  
+© 2026 Crime Management System. Built for educational & demonstration purposes.
